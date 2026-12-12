@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m,d_A,d_B$ be arbitrary positive integers and let $M=(M_{xy})$ be any real $n\\times m$ matrix. For each $1\\le x\\le n$ and $1\\le y\\le m$, take arbitrary binary sharp observables $A_x$ on $\\mathbb C^{d_A}$ and $B_y$ on $\\mathbb C^{d_B}$, respectively. Each is a Hermitian involution, so $A_x^*=A_x$, $A_x^2=I_{d_A}$, $B_y^*=B_y$, and $B_y^2=I_{d_B}$.",
+      "id": "finite-sharp-data",
+      "lean_fragment": "  let sharp {ι : Type} [Fintype ι] [DecidableEq ι] (C : Matrix ι ι ℂ) : Prop :=\n    Matrix.conjTranspose C = C ∧ C * C = 1\n  let orderScore {ι : Type} [Fintype ι] (C D : Matrix ι ι ℂ) : ℝ :=\n    operatorNorm (C * D - D * C) / 4\n  let sign (b : Bool) : ℝ := if b then 1 else -1\n  ∀ (n m dA dB : ℕ), 0 < n → 0 < m → 0 < dA → 0 < dB →\n    ∀ (M : Matrix (Fin n) (Fin m) ℝ)\n      (A : Fin n → Matrix (Fin dA) (Fin dA) ℂ)\n      (B : Fin m → Matrix (Fin dB) (Fin dB) ℂ),\n      (∀ x, sharp (A x)) → (∀ y, sharp (B y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Bell operator and its quantum and classical bounds as follows. The norm $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator norm induced by the Euclidean norm. For these fixed observables, $\\beta_Q$ is the maximum of $|\\operatorname{Tr}(\\rho\\mathcal B)|$ over all bipartite density matrices $\\rho$.",
+      "id": "operator-norm-and-quantum-value",
+      "lean_fragment": "  let operatorNorm {ι : Type} [Fintype ι] (C : Matrix ι ι ℂ) : ℝ :=\n    sSup\n      (Set.image\n        (fun v : ι → ℂ =>\n          Real.sqrt\n            (Finset.sum Finset.univ fun i =>\n              Complex.normSq (Finset.sum Finset.univ fun j => C i j * v j)))\n        {v : ι → ℂ | (Finset.sum Finset.univ fun i => Complex.normSq (v i)) = 1})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal B=\\sum_{x=1}^{n}\\sum_{y=1}^{m} M_{xy} A_x\\otimes B_y,\\qquad\n\\beta_Q=\\|\\mathcal B\\|_{\\mathrm{op}},\\qquad\n\\beta_C=\\max_{\\substack{s\\in\\{-1,1\\}^n\\\\t\\in\\{-1,1\\}^m}}\n\\sum_{x=1}^{n}\\sum_{y=1}^{m}M_{xy}s_xt_y.\n$$",
+      "id": "bell-coefficient-and-tensor-product",
+      "lean_fragment": "      let bell : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ :=\n        fun i j =>\n          Finset.sum Finset.univ fun x =>\n            Finset.sum Finset.univ fun y =>\n              (M x y : ℂ) * A x i.1 j.1 * B y i.2 j.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal B=\\sum_{x=1}^{n}\\sum_{y=1}^{m} M_{xy} A_x\\otimes B_y,\\qquad\n\\beta_Q=\\|\\mathcal B\\|_{\\mathrm{op}},\\qquad\n\\beta_C=\\max_{\\substack{s\\in\\{-1,1\\}^n\\\\t\\in\\{-1,1\\}^m}}\n\\sum_{x=1}^{n}\\sum_{y=1}^{m}M_{xy}s_xt_y.\n$$",
+      "id": "classical-maximum",
+      "lean_fragment": "  let sign (b : Bool) : ℝ := if b then 1 else -1\n  ∀ (n m dA dB : ℕ), 0 < n → 0 < m → 0 < dA → 0 < dB →\n    ∀ (M : Matrix (Fin n) (Fin m) ℝ)\n      (A : Fin n → Matrix (Fin dA) (Fin dA) ℂ)\n      (B : Fin m → Matrix (Fin dB) (Fin dB) ℂ),\n      (∀ x, sharp (A x)) → (∀ y, sharp (B y)) →\n      let bell : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ :=\n        fun i j =>\n          Finset.sum Finset.univ fun x =>\n            Finset.sum Finset.univ fun y =>\n              (M x y : ℂ) * A x i.1 j.1 * B y i.2 j.2\n      let classicalBound : ℝ :=\n        sSup\n          (Set.range fun st : (Fin n → Bool) × (Fin m → Bool) =>\n            Finset.sum Finset.univ fun x =>\n              Finset.sum Finset.univ fun y =>\n                M x y * sign (st.1 x) * sign (st.2 y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two binary sharp observables $U,V$ on one local space, write $P_a^U=(I+aU)/2$ and $P_b^V=(I+bV)/2$ for the spectral projections, with $a,b\\in\\{-1,1\\}$. Their two Lüders records use the same input density matrix $\\rho$ and label outcomes by observable.\n\n$$\np_{UV}^{\\rho}(a,b)=\\operatorname{Tr}(\\rho P_a^U P_b^V P_a^U),\\qquad\np_{VU}^{\\rho}(a,b)=\\operatorname{Tr}(\\rho P_b^V P_a^U P_b^V).\n$$\n\nThe total-variation order score maximizes the total-variation distance of these records over all local density matrices. Theorem One gives its commutator formula.\n\n$$\nT(U,V)=\\max_{\\rho}\\frac12\\sum_{a,b\\in\\{-1,1\\}}\n\\left|p_{UV}^{\\rho}(a,b)-p_{VU}^{\\rho}(a,b)\\right|\n=\\frac14\\|UV-VU\\|_{\\mathrm{op}}.\n$$\n\nWrite $T^A_{xx'}=T(A_x,A_{x'})$ and $T^B_{yy'}=T(B_y,B_{y'})$.",
+      "id": "luders-total-variation-score",
+      "lean_fragment": "  let orderScore {ι : Type} [Fintype ι] (C D : Matrix ι ι ℂ) : ℝ :=\n    operatorNorm (C * D - D * C) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\nBoth sums run over ordered pairs of distinct settings.",
+      "id": "ordered-weighted-product",
+      "lean_fragment": "      let orderTerm : ℝ :=\n        Finset.sum Finset.univ fun x =>\n          Finset.sum (Finset.univ.filter fun x' => x ≠ x') fun x' =>\n            Finset.sum Finset.univ fun y =>\n              Finset.sum (Finset.univ.filter fun y' => y ≠ y') fun y' =>\n                |M x y * M x' y'| * orderScore (A x) (A x') * orderScore (B y) (B y')",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every choice of dimensions, settings, coefficient matrix, and binary sharp observables in the assumptions?\n\n$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\nBoth sums run over ordered pairs of distinct settings.",
+      "id": "squared-upper-bound",
+      "lean_fragment": "      operatorNorm bell ^ 2 ≤ classicalBound ^ 2 + 4 * orderTerm",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfac76a2b074f0462c0efa51b129e70013e81589",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the proposed inequality for arbitrary positive finite local dimensions and setting counts, real coefficients, and binary projective measurements. It uses the operator norm of each local commutator divided by four to express the total variation score established in the paper.",
+      "credit": "Shengjun Wu proposed the bilinear bound in Conjecture One. Theorem One gives the commutator formula for the local score. Theorem Seven proves the bound when either party admits an operator cut decomposition. Theorem Seven together with Proposition Two covers two qubits when either party has at most three settings.",
+      "motivation": "For a fixed bipartite correlation Bell experiment, the conjecture asks how the largest absolute value of the Bell functional over shared states can exceed the classical bound. It would control the difference of their squares by a weighted sum of products of the two parties’ local total variation order scores.",
+      "statement": "Does the following inequality hold for every choice of dimensions, settings, coefficient matrix, and binary sharp observables in the assumptions?\n\n$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\nBoth sums run over ordered pairs of distinct settings.",
+      "title": "A bilinear bound conjecture for bipartite correlation Bell functionals"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化作者提出的普遍上界，涵盖任意正的有限局部维数和设置数、任意实系数以及全部二值投影测量。局部总变差顺序评分采用论文已经证明的交换子算子范数的四分之一。",
+      "credit": "Shengjun Wu 在猜想一中提出双线性上界。定理一给出局部顺序评分的交换子公式。定理七证明一侧存在算子割分解的情形。定理七与命题二合起来涵盖两量子比特且一侧至多有三个设置的情形。",
+      "motivation": "固定二方相关型贝尔实验的可观测量后，猜想询问共享态上贝尔泛函绝对值的最大值可以超出经典界多少。它用两侧局部总变差顺序评分乘积的加权和，控制量子值平方超出经典界平方的幅度。",
+      "statement": "对假设中任取的维数、设置数、系数矩阵和二值投影可观测量，下列不等式是否恒成立？\n\n$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\n两重求和均遍历各自一侧互异设置的有序对。",
+      "title": "二方相关型贝尔泛函的双线性上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013636-692A-BilinearBoundForCorrelationBellFunctionals",
+  "review_scope": {
+    "boundary_cases": "Singleton settings leave the corresponding ordered sum empty. Identity and negative identity are admitted as sharp observables, one dimensional spaces are included, and all coefficients may vanish.",
+    "correspondence": {
+      "conclusion": "The squared operator norm of the Bell operator is at most the squared deterministic classical maximum plus four times the weighted sum of products of the local order scores over both sets of ordered distinct pairs.",
+      "correspondence": "Finite index types encode the setting and basis labels, matrix entries encode the tensor products, Boolean functions enumerate the sign strategies, and finite sums filtered by inequality encode the ordered pairs.",
+      "definitions": "Section Two fixes finite dimensional complex Hilbert spaces, the operator norm and the score for outcome aligned Lüders records. Section Five defines the Bell operator and the quantum and classical bounds for the given families. Theorem One identifies the local score with one quarter of the commutator norm.",
+      "hypotheses": "The two parties have independently chosen positive setting counts and local dimensions. Their coefficients form an arbitrary real matrix, and every local observable is required to be a Hermitian involution.",
+      "reviewer": "site-review-rYOgNv4EkzxzhhenwLC62YgMKknxKaHZHdpoRw_n7TA",
+      "scope": "The proposition has the general scope of Conjecture One, with fixed observables in the definition of the quantum value and no restriction to qubits or to a bounded number of settings.",
+      "source_statement": "Conjecture One in Section Five, subsection B, on printed page eleven asks for the upper bound on the squared quantum value for every correlation functional and all binary sharp observables."
+    },
+    "dependencies": "Definition One and Theorem One support the operational meaning of the score. Section Five, subsection A, supplies the two value definitions and Equation Seventeen specifies ordered summation.",
+    "domains": "The local spaces are positive dimensional complex coordinate spaces, the setting labels are finite with positive cardinality, and all Bell coefficients and bound values are real.",
+    "nonvacuity": "Each positive dimensional space has unit coordinate vectors and Hermitian involutions. Finite sign choices always exist, and any real coefficient matrix, including a zero matrix, is allowed.",
+    "preparer": "site-publication-dfac76a2b074f0462c0efa51b129e70013e81589",
+    "reviewer": "site-review-rYOgNv4EkzxzhhenwLC62YgMKknxKaHZHdpoRw_n7TA",
+    "source_sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57",
+    "target_digest": "5b4ca0fb27ee5938a57405d689a6f5d4554ed4192ba5ac3b01dbd53f2e5596b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu"
+    ],
+    "locator": "Section Five, subsection B, Conjecture One, printed page eleven. The Bell operator and bounds are defined in subsection A on printed page nine. Section Eight on printed page fifteen calls this the main open question.",
+    "path": "README.md",
+    "prior_credit": "Shengjun Wu proposed the general bound. Theorem Seven proves it when either party admits an operator cut decomposition, including when either party has two settings. Theorem Seven and Proposition Two prove the case of two qubits with at most three settings for one party.",
+    "revision": "dfac76a2b074f0462c0efa51b129e70013e81589",
+    "sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57"
+  },
+  "source_digest": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57",
+  "sources": {
+    "README.md": {
+      "sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let operatorNorm {ι : Type} [Fintype ι] (C : Matrix ι ι ℂ) : ℝ :=\n    sSup\n      (Set.image\n        (fun v : ι → ℂ =>\n          Real.sqrt\n            (Finset.sum Finset.univ fun i =>\n              Complex.normSq (Finset.sum Finset.univ fun j => C i j * v j)))\n        {v : ι → ℂ | (Finset.sum Finset.univ fun i => Complex.normSq (v i)) = 1})\n  let sharp {ι : Type} [Fintype ι] [DecidableEq ι] (C : Matrix ι ι ℂ) : Prop :=\n    Matrix.conjTranspose C = C ∧ C * C = 1\n  let orderScore {ι : Type} [Fintype ι] (C D : Matrix ι ι ℂ) : ℝ :=\n    operatorNorm (C * D - D * C) / 4\n  let sign (b : Bool) : ℝ := if b then 1 else -1\n  ∀ (n m dA dB : ℕ), 0 < n → 0 < m → 0 < dA → 0 < dB →\n    ∀ (M : Matrix (Fin n) (Fin m) ℝ)\n      (A : Fin n → Matrix (Fin dA) (Fin dA) ℂ)\n      (B : Fin m → Matrix (Fin dB) (Fin dB) ℂ),\n      (∀ x, sharp (A x)) → (∀ y, sharp (B y)) →\n      let bell : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ :=\n        fun i j =>\n          Finset.sum Finset.univ fun x =>\n            Finset.sum Finset.univ fun y =>\n              (M x y : ℂ) * A x i.1 j.1 * B y i.2 j.2\n      let classicalBound : ℝ :=\n        sSup\n          (Set.range fun st : (Fin n → Bool) × (Fin m → Bool) =>\n            Finset.sum Finset.univ fun x =>\n              Finset.sum Finset.univ fun y =>\n                M x y * sign (st.1 x) * sign (st.2 y))\n      let orderTerm : ℝ :=\n        Finset.sum Finset.univ fun x =>\n          Finset.sum (Finset.univ.filter fun x' => x ≠ x') fun x' =>\n            Finset.sum Finset.univ fun y =>\n              Finset.sum (Finset.univ.filter fun y' => y ≠ y') fun y' =>\n                |M x y * M x' y'| * orderScore (A x) (A x') * orderScore (B y) (B y')\n      operatorNorm bell ^ 2 ≤ classicalBound ^ 2 + 4 * orderTerm\n",
+    "state": "preparing",
+    "target_digest": "5b4ca0fb27ee5938a57405d689a6f5d4554ed4192ba5ac3b01dbd53f2e5596b6"
+  },
+  "target_id": "proposition"
+}
