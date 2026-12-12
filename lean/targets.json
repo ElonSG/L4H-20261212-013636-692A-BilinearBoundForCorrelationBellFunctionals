@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013636-692A-BilinearBoundForCorrelationBellFunctionals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following inequality hold for every choice of dimensions, settings, coefficient matrix, and binary sharp observables in the assumptions?\n\n$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\nBoth sums run over ordered pairs of distinct settings.",
+          "title": "A bilinear bound conjecture for bipartite correlation Bell functionals",
+          "value": "A general bound would quantify how the two parties’ measurement-order effects jointly constrain the squared quantum excess over the classical Bell bound."
+        },
+        "zh": {
+          "statement": "对假设中任取的维数、设置数、系数矩阵和二值投影可观测量，下列不等式是否恒成立？\n\n$$\n\\beta_Q^2\\le\\beta_C^2+\n4\\sum_{\\substack{1\\le x,x'\\le n\\\\x\\ne x'}}\n \\sum_{\\substack{1\\le y,y'\\le m\\\\y\\ne y'}}\n |M_{xy}M_{x'y'}|\\,T^A_{xx'}T^B_{yy'}.\n$$\n\n两重求和均遍历各自一侧互异设置的有序对。",
+          "title": "二方相关型贝尔泛函的双线性上界猜想",
+          "value": "若该界成立，它将定量说明两侧的测量顺序效应如何共同限制量子值平方超出经典界平方的幅度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shengjun Wu"
+        ],
+        "locator": "Section Five, subsection B, Conjecture One, printed page eleven. The Bell operator and bounds are defined in subsection A on printed page nine. Section Eight on printed page fifteen calls this the main open question.",
+        "path": "README.md",
+        "prior_credit": "Shengjun Wu proposed the general bound. Theorem Seven proves it when either party admits an operator cut decomposition, including when either party has two settings. Theorem Seven and Proposition Two prove the case of two qubits with at most three settings for one party.",
+        "revision": "dfac76a2b074f0462c0efa51b129e70013e81589",
+        "sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57"
+      },
+      "state": "preparing",
+      "target_digest": "5b4ca0fb27ee5938a57405d689a6f5d4554ed4192ba5ac3b01dbd53f2e5596b6"
+    }
+  }
 }
