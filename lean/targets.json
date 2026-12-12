@@ -24,6 +24,30 @@
           "value": "若该界成立，它将定量说明两侧的测量顺序效应如何共同限制量子值平方超出经典界平方的幅度。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton settings leave the corresponding ordered sum empty. Identity and negative identity are admitted as sharp observables, one dimensional spaces are included, and all coefficients may vanish.",
+        "correspondence": {
+          "conclusion": "The squared operator norm of the Bell operator is at most the squared deterministic classical maximum plus four times the weighted sum of products of the local order scores over both sets of ordered distinct pairs.",
+          "correspondence": "Finite index types encode the setting and basis labels, matrix entries encode the tensor products, Boolean functions enumerate the sign strategies, and finite sums filtered by inequality encode the ordered pairs.",
+          "definitions": "Section Two fixes finite dimensional complex Hilbert spaces, the operator norm and the score for outcome aligned Lüders records. Section Five defines the Bell operator and the quantum and classical bounds for the given families. Theorem One identifies the local score with one quarter of the commutator norm.",
+          "hypotheses": "The two parties have independently chosen positive setting counts and local dimensions. Their coefficients form an arbitrary real matrix, and every local observable is required to be a Hermitian involution.",
+          "reviewer": "site-review-rYOgNv4EkzxzhhenwLC62YgMKknxKaHZHdpoRw_n7TA",
+          "scope": "The proposition has the general scope of Conjecture One, with fixed observables in the definition of the quantum value and no restriction to qubits or to a bounded number of settings.",
+          "source_statement": "Conjecture One in Section Five, subsection B, on printed page eleven asks for the upper bound on the squared quantum value for every correlation functional and all binary sharp observables."
+        },
+        "dependencies": "Definition One and Theorem One support the operational meaning of the score. Section Five, subsection A, supplies the two value definitions and Equation Seventeen specifies ordered summation.",
+        "domains": "The local spaces are positive dimensional complex coordinate spaces, the setting labels are finite with positive cardinality, and all Bell coefficients and bound values are real.",
+        "evidence": {
+          "audit_sha256": "92ec9f668aeff5deb1f97d77e0174791acc43dff5971f31b9886cc0fa8b7d5f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e789fb40c76d0f45e9304df849755a08567591747786f6f2225b19e37cdc100"
+        },
+        "nonvacuity": "Each positive dimensional space has unit coordinate vectors and Hermitian involutions. Finite sign choices always exist, and any real coefficient matrix, including a zero matrix, is allowed.",
+        "preparer": "site-publication-dfac76a2b074f0462c0efa51b129e70013e81589",
+        "reviewer": "site-review-rYOgNv4EkzxzhhenwLC62YgMKknxKaHZHdpoRw_n7TA",
+        "source_sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57",
+        "target_digest": "5b4ca0fb27ee5938a57405d689a6f5d4554ed4192ba5ac3b01dbd53f2e5596b6"
+      },
       "source": {
         "authors": [
           "Shengjun Wu"
@@ -34,7 +58,7 @@
         "revision": "dfac76a2b074f0462c0efa51b129e70013e81589",
         "sha256": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b4ca0fb27ee5938a57405d689a6f5d4554ed4192ba5ac3b01dbd53f2e5596b6"
     }
   }
