@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions and counts can equal one, and the sharpness conditions admit constant observables and a zero spectral projection.",
+      "clause": "finite-sharp-data",
+      "conclusion": "The final bound must hold for all these choices, with the coefficient matrix ranging over every real matrix of the prescribed shape.",
+      "definitions": "The local matrices are complex and square. Sharpness is defined immediately above by self adjointness and by having square equal to the identity.",
+      "dependencies": "Section Two fixes the finite dimensional complex spaces and the Hermitian involution convention. Section Five assigns the real coefficients.",
+      "hypotheses": "The four inequalities enforce positive setting counts and local dimensions, and sharpness holds at each setting on both sides.",
+      "nonvacuity": "Identity matrices satisfy both sharpness conditions at every setting, for all four allowed size choices.",
+      "quantifiers": "The outer quantifier ranges over four independently chosen natural numbers, and the families are then arbitrary on the corresponding finite setting types.",
+      "scope_and_credit": "These data are the hypotheses of Shengjun Wu’s general Conjecture One for bipartite correlation functionals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The operator norm is zero on the zero matrix and is the absolute value of the single entry on a one dimensional space.",
+      "clause": "operator-norm-and-quantum-value",
+      "conclusion": "The supremum over unit vectors gives the operator norm. For a Hermitian Bell matrix it equals the maximum absolute expectation over density matrices.",
+      "definitions": "Complex squared magnitudes sum to the squared Euclidean norm. The square root in the image gives the Euclidean norm of the matrix applied to a unit vector.",
+      "dependencies": "Section Five identifies the fixed observables’ largest absolute expectation with the operator norm. The finite dimensional spectral characterization explains this equality.",
+      "hypotheses": "The finite basis and positive dimensions give a nonempty unit sphere. Real coefficients and Hermitian factors make the Bell matrix Hermitian.",
+      "nonvacuity": "A unit coordinate vector exists on the product space, and its projector also gives a bipartite density matrix.",
+      "quantifiers": "The norm ranges over the unit vectors of the relevant coordinate space and is evaluated on the Bell operator for the chosen observable families.",
+      "scope_and_credit": "The quantum value is the one Wu assigns to fixed observables, with optimization over the shared state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition allows a one dimensional factor, one setting for either party, and arbitrary zero coefficients.",
+      "clause": "bell-coefficient-and-tensor-product",
+      "conclusion": "The resulting square matrix is precisely the correlation Bell operator whose norm occurs on the left of the conjecture.",
+      "definitions": "The two local entries multiply to the corresponding tensor product entry. Each real coefficient is viewed as a complex scalar.",
+      "dependencies": "The tensor expression is defined in Section Five, subsection A. The coordinate form uses the product basis of the two local spaces.",
+      "hypotheses": "The factors use the two positive complex local dimensions and the same arbitrary real coefficient matrix as in the statement.",
+      "nonvacuity": "For identity observables and one nonzero coefficient it produces that coefficient times the identity on the product space.",
+      "quantifiers": "The definition sums every choice of one Alice setting and one Bob setting for each entry indexed by a pair of local basis labels.",
+      "scope_and_credit": "The Bell operator is Wu’s correlation operator, with one measured observable from each party in each summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero coefficients every assignment gives zero. Reversing every sign on one side pairs each value with its negative.",
+      "clause": "classical-maximum",
+      "conclusion": "The supremum in the classical bound is the maximum of a finite nonempty set and equals the deterministic classical bound.",
+      "definitions": "True encodes positive one and false encodes negative one. The range summed in the classical bound is the set of deterministic correlation values.",
+      "dependencies": "The sign vector maximum is in Section Five, subsection A. Finite enumeration via Boolean functions implements both sign choices.",
+      "hypotheses": "Every real coefficient matrix is allowed, and the model admits every independent assignment of signs on the two sides.",
+      "nonvacuity": "The two constant true functions give an allowed sign assignment, so the range in the definition is nonempty.",
+      "quantifiers": "The sign function is used pointwise in the classical bound over all pairs of Boolean functions on the two finite setting types.",
+      "scope_and_credit": "The maximizing deterministic assignments are the classical strategies used in Wu’s stated correlation bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For commuting observables, including scalar involutions on a one dimensional space, the commutator and the score both vanish.",
+      "clause": "luders-total-variation-score",
+      "conclusion": "The score used in the target is the operator norm of the local commutator divided by four, which equals the operational maximum.",
+      "definitions": "The spectral projections implement the two Lüders orders. The records are aligned by observable and their total variation is half the sum of the four absolute differences.",
+      "dependencies": "Definition One gives the total variation score and Equation Six of Theorem One proves the exact commutator formula used in Lean.",
+      "hypotheses": "Both observables in each score are Hermitian involutions on the same local space, so the commutator formula for binary sharp Lüders measurements applies.",
+      "nonvacuity": "A positive local dimension supplies density matrices, including the normalized identity, over which the operational score is taken.",
+      "quantifiers": "For each local pair the score optimizes total variation over all local input density matrices and compares both orders on that same input.",
+      "scope_and_credit": "Wu’s local terms are total variation scores of the two setting orders. Their evaluation is independent of the shared Bell state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton setting type on either side makes the whole term zero. Commuting local pairs and zero coefficient products also contribute zero.",
+      "clause": "ordered-weighted-product",
+      "conclusion": "The finite sum gives exactly the unscaled order term to which the final inequality applies the factor four.",
+      "definitions": "Each summand multiplies the absolute value of two coefficient entries by the score of the Alice pair and the score of the Bob pair.",
+      "dependencies": "The local score labels appear in Section Five, subsection A. Equation Seventeen explicitly uses ordered pairs with this same summand.",
+      "hypotheses": "The filters require that the two labels on each individual side differ, and impose no restrictions on individual coefficients or cross party labels.",
+      "nonvacuity": "For at least two settings on each side, both orientations of each distinct pair occur in the corresponding sums.",
+      "quantifiers": "The expression sums all ordered pairs of distinct settings for Alice and independently all ordered pairs of distinct settings for Bob.",
+      "scope_and_credit": "The term is the bilinear correction in Wu’s Conjecture One and carries its prescribed multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality, for instance for the zero coefficient matrix, where every term is zero.",
+      "clause": "squared-upper-bound",
+      "conclusion": "The Lean inequality has the same direction as the conjecture, with both values squared and a factor of four on the additive order term.",
+      "definitions": "The left side uses the Bell operator norm. The right side uses the classical sign maximum and the weighted product sum defined in the preceding lines.",
+      "dependencies": "The two value definitions and Theorem One identify the quantities in the formula. Section Five gives the factor and the ordering convention.",
+      "hypotheses": "The inequality uses the stated sharpness and positive size assumptions, including arbitrary signs or zero entries in the real matrix.",
+      "nonvacuity": "The admitted inputs include Bell functionals with arbitrary real coefficients and arbitrary finite sharp strategies.",
+      "quantifiers": "The final comparison follows the universal binders for the positive sizes, real matrix, and all sharp observable families.",
+      "scope_and_credit": "Section Eight explicitly lists the full conjecture as open. Theorem Seven and Proposition Two supply partial cases in the cited version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e789fb40c76d0f45e9304df849755a08567591747786f6f2225b19e37cdc100",
+  "repository": "lean4human/L4H-20261212-013636-692A-BilinearBoundForCorrelationBellFunctionals",
+  "reviewer_operation": "site-review-rYOgNv4EkzxzhhenwLC62YgMKknxKaHZHdpoRw_n7TA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and target together recover all data and the complete inequality of Shengjun Wu’s Conjecture One. Section Two supplies the finite complex spaces and operational order score, and its Theorem One gives the equivalent commutator expression. Section Five supplies the real coefficients, arbitrary sharp families, tensor Bell operator, fixed strategy quantum value, deterministic classical maximum and ordered coefficient weights. Conjecture One supplies the squares, comparison direction and factor four. The universal scope includes the degenerate finite cases. The literature and frozen inputs identify the claim as an open general conjecture with separately proved special cases.",
+  "source_digest": "6860c4a63d4a94d1a60619beda7d8e1eec379365c5251574237a094b93f4ee57",
+  "target_id": "proposition"
+}
